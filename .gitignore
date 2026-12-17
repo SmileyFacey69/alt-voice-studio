@@ -27,9 +27,11 @@ outputs/*.wav
 samples/clean/*.wav
 samples/clean/*.npz
 
-# Keep the experiment plots + metrics (small, useful as CI fixtures)
-!outputs/plots/
+# Keep the experiment metrics (small, useful as a CI fixture)
 !outputs/metrics.json
+
+# Plot PNGs are build artefacts: regenerate with run_experiments.py --only NN
+outputs/plots/*.png
 
 # Credentials
 .env
