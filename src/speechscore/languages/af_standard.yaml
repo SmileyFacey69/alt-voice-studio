@@ -1,1 +1,179 @@
-# placeholder
+# Suiwer / Standaardafrikaans language pack
+# Formant targets are neutral adult-male reference values (Hz); the voice
+# analyzer rescales them through the speaker's vocal-tract scale.
+code: af-ZA
+name: Afrikaans (Standaard / Suiwer)
+kind: language
+parent: null
+script: Latin
+fallback_phoneme: ə
+stress_system: initial
+
+prosody:
+  base_pitch_hz: 130
+  pitch_range_st: 11.0
+  declination_st: -2.5
+  rate_syllables_per_s: 4.3
+  stress_duration_factor: 1.30
+  stressed_pitch_lift_st: 2.5
+  final_lengthening: 1.25
+  boundary_pause_ms: 280
+  question_rise_st: 4.0
+
+classes:
+  vowel: [a, ɑ, ɑː, e, eː, ɛ, ə, i, iː, o, oː, ɔ, u, uː, y, yː, œ, œː, ø, øː, ɛ̃, ɔ̃, ɑ̃, ɪ]
+  diphthong: [əi, œy, əu, ɔi, ai, au, ui]
+  consonant: [p, b, t, d, k, ɡ, f, v, s, z, ʃ, ʒ, x, ɣ, h, ɦ, m, n, ŋ, l, r, ɾ, j, w, tʃ, dʒ, ʔ]
+  plosive: [p, b, t, d, k, ɡ, ʔ]
+  fricative: [f, v, s, z, ʃ, ʒ, x, ɣ, h, ɦ]
+  nasal: [m, n, ŋ]
+  liquid: [l, r, ɾ]
+  approximant: [l, j, w]
+  trill: [r]
+  tap: [ɾ]
+  affricate: [tʃ, dʒ]
+  voiced: [b, d, ɡ, v, z, ʒ, ɣ, ɦ, m, n, ŋ, l, r, ɾ, j, w, dʒ]
+  voiceless: [p, t, k, f, s, ʃ, x, h, tʃ]
+  velar: [k, ɡ, ŋ, x, ɣ]
+  labial: [p, b, m, f, v, w]
+
+phonemes:
+  # vowels
+  a:  {type: vowel, formants: [730, 1250, 2500, 3300, 4200], bandwidths: [90, 110, 160, 220, 280], duration_ms: 95}
+  ɑ:  {type: vowel, formants: [700, 1100, 2450, 3250, 4100], bandwidths: [90, 110, 160, 220, 280], duration_ms: 100}
+  ɑː: {type: vowel, formants: [720, 1080, 2440, 3250, 4100], bandwidths: [80, 100, 150, 210, 270], duration_ms: 150}
+  e:  {type: vowel, formants: [420, 2100, 2700, 3400, 4300], bandwidths: [80, 100, 150, 220, 280], duration_ms: 95}
+  eː: {type: vowel, formants: [380, 2200, 2750, 3450, 4350], bandwidths: [70, 95, 145, 210, 270], duration_ms: 155}
+  ɛ:  {type: vowel, formants: [560, 1800, 2520, 3300, 4200], bandwidths: [90, 110, 160, 220, 280], duration_ms: 100}
+  ə:  {type: vowel, formants: [500, 1500, 2500, 3300, 4200], bandwidths: [110, 130, 180, 230, 290], duration_ms: 70}
+  i:  {type: vowel, formants: [300, 2300, 3000, 3600, 4500], bandwidths: [70, 90, 140, 210, 270], duration_ms: 85}
+  iː: {type: vowel, formants: [280, 2350, 3050, 3650, 4550], bandwidths: [65, 85, 135, 200, 260], duration_ms: 150}
+  ɪ:  {type: vowel, formants: [400, 1950, 2600, 3350, 4250], bandwidths: [80, 100, 150, 220, 280], duration_ms: 80}
+  o:  {type: vowel, formants: [400, 800, 2500, 3300, 4200], bandwidths: [80, 100, 150, 220, 280], duration_ms: 95}
+  oː: {type: vowel, formants: [380, 750, 2450, 3250, 4150], bandwidths: [70, 95, 145, 210, 270], duration_ms: 155}
+  ɔ:  {type: vowel, formants: [560, 900, 2450, 3250, 4150], bandwidths: [90, 110, 160, 220, 280], duration_ms: 100}
+  u:  {type: vowel, formants: [320, 800, 2300, 3200, 4100], bandwidths: [70, 90, 140, 210, 270], duration_ms: 90}
+  uː: {type: vowel, formants: [300, 750, 2250, 3150, 4050], bandwidths: [65, 85, 135, 200, 260], duration_ms: 150}
+  y:  {type: vowel, formants: [300, 1800, 2300, 3100, 4000], bandwidths: [70, 90, 140, 210, 270], duration_ms: 90}
+  yː: {type: vowel, formants: [280, 1850, 2350, 3150, 4050], bandwidths: [65, 85, 135, 200, 260], duration_ms: 150}
+  œ:  {type: vowel, formants: [500, 1400, 2450, 3250, 4150], bandwidths: [90, 110, 160, 220, 280], duration_ms: 95}
+  œː: {type: vowel, formants: [480, 1350, 2400, 3200, 4100], bandwidths: [80, 100, 150, 210, 270], duration_ms: 150}
+  ø:  {type: vowel, formants: [400, 1700, 2400, 3200, 4100], bandwidths: [80, 100, 150, 220, 280], duration_ms: 90}
+  øː: {type: vowel, formants: [380, 1750, 2450, 3250, 4150], bandwidths: [70, 95, 145, 210, 270], duration_ms: 150}
+  ɛ̃: {type: vowel, formants: [550, 1800, 2500, 3300, 4200], bandwidths: [100, 120, 170, 230, 290], duration_ms: 120, nasal: true}
+  ɔ̃: {type: vowel, formants: [550, 900, 2450, 3250, 4150], bandwidths: [100, 120, 170, 230, 290], duration_ms: 120, nasal: true}
+  ɑ̃: {type: vowel, formants: [700, 1100, 2450, 3250, 4100], bandwidths: [100, 120, 170, 230, 290], duration_ms: 120, nasal: true}
+  # diphthongs (single-symbol forms for analysis)
+  əi: {type: diphthong, formants: [430, 1750, 2600, 3350, 4250], bandwidths: [85, 105, 155, 220, 280], duration_ms: 150}
+  œy: {type: diphthong, formants: [420, 1550, 2400, 3200, 4100], bandwidths: [85, 105, 155, 220, 280], duration_ms: 160}
+  əu: {type: diphthong, formants: [480, 1100, 2450, 3250, 4150], bandwidths: [85, 105, 155, 220, 280], duration_ms: 160}
+  ɔi: {type: diphthong, formants: [540, 1200, 2500, 3300, 4200], bandwidths: [85, 105, 155, 220, 280], duration_ms: 155}
+  ai: {type: diphthong, formants: [600, 1400, 2500, 3300, 4200], bandwidths: [85, 105, 155, 220, 280], duration_ms: 155}
+  au: {type: diphthong, formants: [620, 1200, 2480, 3280, 4180], bandwidths: [85, 105, 155, 220, 280], duration_ms: 155}
+  ui: {type: diphthong, formants: [380, 1200, 2350, 3200, 4100], bandwidths: [85, 105, 155, 220, 280], duration_ms: 160}
+  # plosives
+  p:  {type: plosive, formants: [500, 1500, 2500], bandwidths: [120, 160, 220], duration_ms: 75, closure_ms: 45}
+  b:  {type: plosive, formants: [350, 900, 2200], bandwidths: [120, 160, 220], duration_ms: 70, closure_ms: 40, voiced: true}
+  t:  {type: plosive, formants: [400, 1800, 2600], bandwidths: [120, 160, 220], duration_ms: 75, closure_ms: 45}
+  d:  {type: plosive, formants: [300, 1700, 2600], bandwidths: [120, 160, 220], duration_ms: 70, closure_ms: 40, voiced: true}
+  k:  {type: plosive, formants: [400, 1500, 2300], bandwidths: [120, 160, 220], duration_ms: 78, closure_ms: 48}
+  ɡ:  {type: plosive, formants: [300, 1200, 2200], bandwidths: [120, 160, 220], duration_ms: 70, closure_ms: 40, voiced: true}
+  ʔ:  {type: plosive, formants: [500, 1500, 2500], bandwidths: [120, 160, 220], duration_ms: 45, closure_ms: 20}
+  # fricatives
+  f:  {type: fricative, formants: [1800, 4000, 6000], bandwidths: [300, 500, 800], duration_ms: 95}
+  v:  {type: fricative, formants: [1200, 2500, 3500], bandwidths: [250, 400, 600], duration_ms: 80, voiced: true}
+  s:  {type: fricative, formants: [5000, 6500, 8000], bandwidths: [500, 700, 900], duration_ms: 100}
+  z:  {type: fricative, formants: [4000, 5500, 7000], bandwidths: [450, 650, 850], duration_ms: 85, voiced: true}
+  ʃ:  {type: fricative, formants: [2500, 4000, 5500], bandwidths: [350, 500, 700], duration_ms: 105}
+  ʒ:  {type: fricative, formants: [2200, 3500, 5000], bandwidths: [320, 480, 650], duration_ms: 90, voiced: true}
+  x:  {type: fricative, formants: [1200, 2200, 3200], bandwidths: [220, 320, 450], duration_ms: 95}
+  ɣ:  {type: fricative, formants: [1000, 1800, 2600], bandwidths: [200, 300, 420], duration_ms: 80, voiced: true}
+  h:  {type: fricative, formants: [800, 1600, 3000], bandwidths: [400, 600, 900], duration_ms: 70, aspiration: true}
+  ɦ: {type: fricative, formants: [600, 1500, 2800], bandwidths: [300, 450, 700], duration_ms: 65, voiced: true}
+  # nasals
+  m:  {type: nasal, formants: [280, 1100, 2300, 3000], bandwidths: [90, 120, 200, 250], duration_ms: 85, nasal: true}
+  n:  {type: nasal, formants: [280, 1500, 2600, 3300], bandwidths: [90, 120, 200, 250], duration_ms: 80, nasal: true}
+  ŋ:  {type: nasal, formants: [280, 1900, 2600, 3200], bandwidths: [90, 120, 200, 250], duration_ms: 85, nasal: true}
+  # liquids / glides
+  l:  {type: approximant, formants: [350, 1100, 2800, 3400], bandwidths: [90, 110, 180, 240], duration_ms: 75}
+  r:  {type: trill, formants: [400, 1300, 2200, 3100], bandwidths: [120, 160, 240, 300], duration_ms: 80}
+  ɾ: {type: tap, formants: [400, 1400, 2400, 3200], bandwidths: [120, 160, 240, 300], duration_ms: 45}
+  j:  {type: approximant, formants: [300, 2200, 3000, 3600], bandwidths: [80, 100, 160, 220], duration_ms: 60}
+  w:  {type: approximant, formants: [300, 800, 2300, 3100], bandwidths: [80, 100, 160, 220], duration_ms: 60}
+  # affricates
+  tʃ: {type: affricate, formants: [400, 2200, 3500], bandwidths: [250, 400, 600], duration_ms: 110}
+  dʒ: {type: affricate, formants: [350, 2000, 3200], bandwidths: [250, 400, 600], duration_ms: 105, voiced: true}
+
+graphemes:
+  # longest-first matching is applied automatically; order here is only for readability
+  - ["aai", "ɑː i"]
+  - ["eeu", "eː u"]
+  - ["oei", "u i"]
+  - ["aa", "ɑː"]
+  - ["ee", "eː"]
+  - ["oo", "oː"]
+  - ["uu", "yː"]
+  - ["ie", "i"]
+  - ["ei", "ə i"]
+  - ["y", "ə i"]
+  - ["ui", "œ y"]
+  - ["ou", "ə u"]
+  - ["au", "ə u"]
+  - ["ai", "a i"]
+  - ["oe", "u"]
+  - ["eu", "øː"]
+  - ["ue", "y"]
+  - ["ch", "x"]
+  - ["gh", "ɣ"]
+  - ["ng", "ŋ"]
+  - ["nk", "ŋ k"]
+  - ["sj", "ʃ"]
+  - ["tj", "tʃ"]
+  - ["dj", "dʒ"]
+  - ["qu", "k"]
+  - ["th", "t"]
+  - ["ph", "f"]
+  - ["a", "a"]
+  - ["e", "ə"]
+  - ["ê", "ɛ"]
+  - ["ë", "ɛ"]
+  - ["î", "ə"]
+  - ["ô", "ɔ"]
+  - ["û", "œ"]
+  - ["i", "i"]
+  - ["o", "ɔ"]
+  - ["u", "œ"]
+  - ["b", "b"]
+  - ["c", "k"]
+  - ["d", "d"]
+  - ["f", "f"]
+  - ["g", "x"]
+  - ["h", "h"]
+  - ["j", "j"]
+  - ["k", "k"]
+  - ["l", "l"]
+  - ["m", "m"]
+  - ["n", "n"]
+  - ["p", "p"]
+  - ["q", "k"]
+  - ["r", "r"]
+  - ["s", "s"]
+  - ["t", "t"]
+  - ["v", "f"]
+  - ["w", "v"]
+  - ["x", "k s"]
+  - ["z", "z"]
+
+allophone_rules:
+  - {match: n, next_class: velar, replace: ŋ, note: "nasal assimilation: nk/ng -> ŋ"}
+  - {match: d, word_final: true, replace: t, note: "final devoicing"}
+  - {match: b, word_final: true, replace: p, note: "final devoicing"}
+  - {match: ɡ, word_final: true, replace: k, note: "final devoicing"}
+  - {match: v, word_final: true, replace: f, note: "final devoicing"}
+
+rewrite_rules: []
+vowel_shift: []
+
+metadata:
+  description: Suiwer/Standaardafrikaans reference pack. Formants are neutral adult-male targets.
+  phoneme_count: 61

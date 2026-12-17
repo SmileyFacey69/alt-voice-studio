@@ -1,1 +1,62 @@
-# placeholder
+# Kaaps (Cape Afrikaans) dialect pack -- inherits Suiwer Afrikaans.
+#
+# The rules below are a *stylised computational approximation* of commonly
+# described Kaaps features (unrounding/lowering of front rounded vowels,
+# diphthongisation of long mid vowels, affrication in "djy/tjy", coda
+# reduction, wider intonation).  They are not a substitute for a native
+# speaker's phonological description -- see CONTRIBUTING_LANGUAGES.md.
+code: af-ZA-kaaps
+name: Kaaps (Cape Afrikaans)
+kind: dialect
+parent: af-ZA
+dialect: kaaps
+fallback_phoneme: ə
+
+prosody:
+  base_pitch_hz: 135
+  pitch_range_st: 14.0
+  declination_st: -1.8
+  rate_syllables_per_s: 4.6
+  stress_duration_factor: 1.35
+  stressed_pitch_lift_st: 3.5
+  final_lengthening: 1.35
+  boundary_pause_ms: 240
+  question_rise_st: 5.5
+
+graphemes_extra:
+  - ["dj", "dʒ"]
+  - ["tj", "tʃ"]
+  - ["ga", "x a"]
+  - ["sey", "s ə i"]
+
+phoneme_overrides:
+  r: {formants: [400, 1400, 2400, 3200], duration_ms: 70}
+  ɾ: {formants: [400, 1400, 2400, 3200], duration_ms: 45}
+  ə: {formants: [520, 1500, 2500, 3300, 4200], duration_ms: 72}
+  x: {formants: [1300, 2100, 3000], bandwidths: [240, 340, 470]}
+
+# Applied in order after the standard-Afrikaans allophone rules.
+rewrite_rules:
+  - {match: eː, replace: "i ə", note: "diphthongisation of long /eː/"}
+  - {match: oː, replace: "u ə", note: "diphthongisation of long /oː/"}
+  - {match: ɛ, replace: e, note: "raising of /ɛ/"}
+  - {match: y, replace: i, note: "unrounding /y/ -> /i/"}
+  - {match: œ, replace: ɛ, note: "unrounding/lowering /œ/ -> /ɛ/"}
+  - {match: øː, replace: eː, note: "unrounding /øː/ -> /eː/"}
+  - {match: r, replace: ɾ, note: "trill -> tap (broad Kaaps approximation)"}
+  - {match: t, word_final: true, replace: "", note: "coda reduction: dit -> di"}
+  - {match: d, word_final: true, replace: "", note: "coda reduction"}
+  - {match: ə, word_final: true, replace: "", note: "final schwa elision"}
+
+vowel_shift:
+  - [y, i]
+  - [œ, ɛ]
+  - [øː, eː]
+  - [œy, ɛi]
+  - [eː, iə]
+  - [oː, uə]
+  - [əi, ei]
+
+metadata:
+  description: Kaaps dialect overlay on af-ZA. Stylised, documented approximations only.
+  inherits: af-ZA
