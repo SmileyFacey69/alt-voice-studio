@@ -1,1 +1,43 @@
-{}
+{
+  "id": "kaaps",
+  "name": "Kaaps (Cape Afrikaans) reference speaker",
+  "lang": "af-ZA-kaaps",
+  "dialect": "kaaps",
+  "source_url": "https://www.youtube.com/watch?v=3XYBzBJRwb4",
+  "license": "Standard YouTube License (all rights reserved)",
+  "f0_median_hz": 128.2233665622136,
+  "f0_min_hz": 99.50007715357307,
+  "f0_max_hz": 192.23399802479523,
+  "vocal_tract_scale": 1.0034678354752566,
+  "open_quotient": 0.5557594189835571,
+  "spectral_tilt_db": -3.3962531296152845,
+  "jitter_pct": 2.353085846789956,
+  "shimmer_pct": 10.728485242782249,
+  "hnr_db": 13.539246481315434,
+  "breathiness": 0.2230376759342283,
+  "nasality": 0.12,
+  "ltas_bands_db": [
+    -0.060028076171875,
+    9.01922607421875,
+    0.0,
+    -13.713996887207031,
+    -21.41028594970703,
+    -17.465187072753906,
+    -22.300491333007812,
+    -24.0
+  ],
+  "speaking_rate_sps": 3.699383436093985,
+  "metadata": {
+    "formants_hz": [
+      424.2477303319059,
+      1310.4937923035552,
+      2486.131529125489,
+      3500.6370058421776
+    ],
+    "segment": {
+      "start_s": 67.5,
+      "end_s": 127.50999999999999
+    },
+    "analysis_sr": 16000
+  }
+}

@@ -1,1 +1,110 @@
-{}
+{
+  "04_singing": {
+    "duration_s": 62.5604375,
+    "stem_duration_s": 62.5604375,
+    "notes": 57,
+    "phrases": 12,
+    "median_f0_hz": 349.2716383334466,
+    "f0_range_hz": [
+      196.68516375763193,
+      549.3659699751189
+    ],
+    "vibrato_depth_cents_median": 37.414922386332776,
+    "vibrato_depth_cents_max": 754.2081618019602
+  },
+  "run": {
+    "seconds": 640.5,
+    "sample_rate": 48000,
+    "outputs": [
+      "01_suiwer_afrikaans_60s_humanised.wav",
+      "01_suiwer_afrikaans_60s_pure_dsp.wav",
+      "02_kaaps_60s_humanised.wav",
+      "02_kaaps_60s_pure_dsp.wav",
+      "03_mixed_language_3speakers_60s.wav",
+      "04_singing_demo_60s.wav",
+      "04_singing_vocal_stem.wav"
+    ],
+    "durations": {
+      "01_suiwer_afrikaans_60s_humanised.wav": 76.393,
+      "01_suiwer_afrikaans_60s_pure_dsp.wav": 76.393,
+      "02_kaaps_60s_humanised.wav": 69.801,
+      "02_kaaps_60s_pure_dsp.wav": 69.801,
+      "03_mixed_language_3speakers_60s.wav": 66.517,
+      "04_singing_demo_60s.wav": 62.56,
+      "04_singing_vocal_stem.wav": 62.56
+    }
+  },
+  "01_suiwer_afrikaans": {
+    "pure_dsp": {
+      "rmse_hz": 55.68570365047806,
+      "rmse_cents": 330.36959216366654,
+      "voiced_frames": 1164,
+      "mcd_db": 161.42730067232839,
+      "lsd_db": 24.506540298461914,
+      "hnr_ref_db": 13.976231620553348,
+      "hnr_est_db": 14.904086882351324,
+      "hnr_delta_db": 0.9278552617979763
+    },
+    "humanised": {
+      "rmse_hz": 55.11751441421058,
+      "rmse_cents": 339.21298123815706,
+      "voiced_frames": 1151,
+      "mcd_db": 125.30332833544512,
+      "lsd_db": 18.180065155029297,
+      "hnr_ref_db": 13.976231653355528,
+      "hnr_est_db": 16.143214989778343,
+      "hnr_delta_db": 2.166983336422815
+    },
+    "improvement": {
+      "mcd_db": -36.12397233688327,
+      "lsd_db": -6.326475143432617,
+      "rmse_cents": 8.843389074490517,
+      "hnr_delta_db": 1.2391280746248388
+    },
+    "duration_pure_s": 76.393,
+    "duration_humanised_s": 76.393
+  },
+  "02_kaaps": {
+    "pure_dsp": {
+      "rmse_hz": 30.60994636361883,
+      "rmse_cents": 285.4461882999043,
+      "voiced_frames": 989,
+      "mcd_db": 161.04110687549738,
+      "lsd_db": 21.86456298828125,
+      "hnr_ref_db": 13.53116770284169,
+      "hnr_est_db": 13.783857971280238,
+      "hnr_delta_db": 0.25269026843854725
+    },
+    "humanised": {
+      "rmse_hz": 28.20196047604494,
+      "rmse_cents": 281.1172291749089,
+      "voiced_frames": 1045,
+      "mcd_db": 119.63259486994886,
+      "lsd_db": 17.801298141479492,
+      "hnr_ref_db": 13.531167702855873,
+      "hnr_est_db": 15.625916236264391,
+      "hnr_delta_db": 2.0947485334085183
+    },
+    "improvement": {
+      "mcd_db": -41.408512005548516,
+      "lsd_db": -4.063264846801758,
+      "rmse_cents": -4.328959124995379,
+      "hnr_delta_db": 1.842058264969971
+    },
+    "duration_pure_s": 69.8013125,
+    "duration_humanised_s": 69.8013125
+  },
+  "03_mixed": {
+    "duration_s": 66.517,
+    "speakers": 3,
+    "languages": [
+      "af-ZA",
+      "af-ZA-kaaps",
+      "en-ZA",
+      "xh-ZA"
+    ],
+    "overlapping_phrase_pairs": 12,
+    "phrases": 13,
+    "words": 320
+  }
+}

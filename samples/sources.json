@@ -1,1 +1,74 @@
-{}
+{
+  "samples": [
+    {
+      "dialect": "suiwer_afrikaans",
+      "label": "Suiwer / Standaardafrikaans",
+      "lang": "af-ZA",
+      "source_url": "https://www.youtube.com/watch?v=i6xPRHenj5w",
+      "title": "ATLANTIS DIE VERLORE RYK — Tannie Richelle lees Afrikaanse Kinderstories",
+      "uploader": "Afrikaanse Kinderstories",
+      "license": "Standard YouTube License (all rights reserved)",
+      "raw_file": "samples/raw/suiwer_2.wav",
+      "clean_file": "samples/clean/suiwer_afrikaans.wav",
+      "segment_start_s": 12.5,
+      "segment_end_s": 72.5,
+      "usable_duration_s": 60.0,
+      "stats": {
+        "window_score": 1.318,
+        "hnr_db": 13.976,
+        "voiced_ratio": 0.603,
+        "f0_median_hz": 203.692,
+        "snr_db": 26.47,
+        "speech_fraction": 0.942,
+        "spectral_flatness": 0.001
+      },
+      "preset": {
+        "f0_median_hz": 203.53,
+        "f0_min_hz": 109.53,
+        "f0_max_hz": 338.1,
+        "f0_range_st": 19.51,
+        "hnr_db": 13.98,
+        "jitter_pct": 2.393,
+        "shimmer_pct": 10.373,
+        "vocal_tract_scale": 1.101,
+        "speaking_rate_sps": 3.93,
+        "breathiness": 0.201
+      }
+    },
+    {
+      "dialect": "kaaps",
+      "label": "Kaaps (Cape Afrikaans)",
+      "lang": "af-ZA-kaaps",
+      "source_url": "https://www.youtube.com/watch?v=3XYBzBJRwb4",
+      "title": "Jeremy Very on Kaaps Afrikaans",
+      "uploader": "Ian Landsberg",
+      "license": "Standard YouTube License (all rights reserved)",
+      "raw_file": "samples/raw/kaaps_3.wav",
+      "clean_file": "samples/clean/kaaps.wav",
+      "segment_start_s": 67.5,
+      "segment_end_s": 127.51,
+      "usable_duration_s": 60.01,
+      "stats": {
+        "window_score": 1.22,
+        "hnr_db": 13.531,
+        "voiced_ratio": 0.519,
+        "f0_median_hz": 128.373,
+        "snr_db": 33.424,
+        "speech_fraction": 0.683,
+        "spectral_flatness": 0.003
+      },
+      "preset": {
+        "f0_median_hz": 128.22,
+        "f0_min_hz": 99.5,
+        "f0_max_hz": 192.23,
+        "f0_range_st": 11.4,
+        "hnr_db": 13.54,
+        "jitter_pct": 2.353,
+        "shimmer_pct": 10.728,
+        "vocal_tract_scale": 1.003,
+        "speaking_rate_sps": 3.7,
+        "breathiness": 0.223
+      }
+    }
+  ]
+}

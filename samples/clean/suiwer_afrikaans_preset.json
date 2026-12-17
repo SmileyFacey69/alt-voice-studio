@@ -1,1 +1,43 @@
-{}
+{
+  "id": "suiwer_afrikaans",
+  "name": "Suiwer / Standaardafrikaans reference speaker",
+  "lang": "af-ZA",
+  "dialect": "standard",
+  "source_url": "https://www.youtube.com/watch?v=i6xPRHenj5w",
+  "license": "Standard YouTube License (all rights reserved)",
+  "f0_median_hz": 203.5332817947211,
+  "f0_min_hz": 109.52949532489698,
+  "f0_max_hz": 338.09955652038076,
+  "vocal_tract_scale": 1.1011887918172225,
+  "open_quotient": 0.5502971042259006,
+  "spectral_tilt_db": -3.6972568115754565,
+  "jitter_pct": 2.393088396645608,
+  "shimmer_pct": 10.372828977696066,
+  "hnr_db": 13.976231661927951,
+  "breathiness": 0.20118841690360245,
+  "nasality": 0.12,
+  "ltas_bands_db": [
+    -10.10076904296875,
+    1.2534866333007812,
+    0.0,
+    -19.524490356445312,
+    -24.0,
+    -24.0,
+    -24.0,
+    -24.0
+  ],
+  "speaking_rate_sps": 3.933333333333333,
+  "metadata": {
+    "formants_hz": [
+      545.8177123424712,
+      1323.9198563872594,
+      2875.450891075836,
+      3825.439446640819
+    ],
+    "segment": {
+      "start_s": 12.5,
+      "end_s": 72.5
+    },
+    "analysis_sr": 16000
+  }
+}
