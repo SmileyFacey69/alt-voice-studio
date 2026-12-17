@@ -339,7 +339,7 @@ naturalness, and a switch-count stress test (10 switches in 10 s).
 Producer (score / UI / MIDI events)
    │  lock-free SPSC ring buffer (per voice), 64-bit timestamped events
    ▼
-Audio thread (no allocation, no locks)
+ Audio thread (no allocation, no locks)
    ├─ voice slots[16]: each with a preallocated DSP state
    ├─ segment planner: converts events to control trajectories
    ├─ render block (64–256 frames) per active voice

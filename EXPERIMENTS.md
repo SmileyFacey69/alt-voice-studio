@@ -16,7 +16,7 @@ All outputs are pure DSP (no neural TTS, no speech-generation APIs). Renders are
 | `outputs/04_singing_demo_60s.wav` | 62.560 | MIDI melody + harmony + accompaniment mix |
 | `outputs/04_singing_vocal_stem.wav` | 62.560 | Dry vocal stem |
 
-Plots (`outputs/plots/`): `01_suiwer_afrikaans_spectrograms.png`, `01_suiwer_afrikaans_f0.png`, `02_kaaps_spectrograms.png`, `02_kaaps_f0.png`, `03_mixed_spectrogram.png`, `04_singing_spectrogram.png`, `04_singing_f0.png`.
+Plots (`outputs/plots/`): `01_suiwer_afrikaans_spectrogram.png`, `01_suiwer_afrikaans_f0.png`, `02_kaaps_spectrogram.png`, `02_kaaps_f0.png`, `03_mixed_spectrogram.png`, `04_singing_spectrogram.png`, `04_singing_f0.png`.
 
 ## Metric definitions
 
@@ -43,7 +43,7 @@ Recomputed objective metrics (post-MCD calibration, on the rendered WAVs):
 | HNR ref / est (dB) | 13.98 / 14.90 | 13.98 / 16.14 | +1.24 delta HNR |
 | HNR delta (dB) | +0.93 | +2.17 | +1.24 |
 
-Plots: `outputs/plots/01_suiwer_afrikaans_spectrograms.png`, `outputs/plots/01_suiwer_afrikaans_f0.png`.
+Plots: `outputs/plots/01_suiwer_afrikaans_spectrogram.png`, `outputs/plots/01_suiwer_afrikaans_f0.png`.
 
 ## 02 — Kaaps (60 s reconstruction)
 
@@ -60,7 +60,7 @@ Plots: `outputs/plots/01_suiwer_afrikaans_spectrograms.png`, `outputs/plots/01_s
 | HNR ref / est (dB) | 13.53 / 13.78 | 13.53 / 15.63 | +1.84 delta HNR |
 | HNR delta (dB) | +0.25 | +2.09 | +1.84 |
 
-Plots: `outputs/plots/02_kaaps_spectrograms.png`, `outputs/plots/02_kaaps_f0.png`.
+Plots: `outputs/plots/02_kaaps_spectrogram.png`, `outputs/plots/02_kaaps_f0.png`.
 
 ## 03 — Mixed-language 3-speaker scene (60 s+)
 
@@ -81,7 +81,7 @@ Plot: `outputs/plots/03_mixed_spectrogram.png`.
 
 ## 04 — Singing demo (60 s+)
 
-- Score-built singing: MIDI note lanes (`pitch_midi`) with vibrato (`vibrato_depth_cents`, `vibrato_rate_hz`), legato overlap, phrase breaths, lead + octave-down harmony and a simple sine+bass accompaniment mixed under the vocal.
+- Score-built singing: MIDI note lanes (`pitch_midi`) with vibrato (`vibrato_extent_st`, `vibrato_rate_hz`), legato overlap, phrase breaths, 3-voice harmony (lead + third + fifth) and a simple sine+bass accompaniment mixed under the vocal.
 - Output: 62.560 s vocal stem + 62.560 s mix, 57 notes, 12 phrases.
 
 | Metric | Value |
@@ -94,7 +94,7 @@ Plot: `outputs/plots/03_mixed_spectrogram.png`.
 | Vibrato depth median (cents, est.) | 37.41 |
 | Vibrato depth max (cents, est.) | 754.21 (tracking outlier) |
 
-The vibrato median (~37 cents) is consistent with the scored vibrato depth; the max is a pitch-tracker outlier on an onset/offset frame (not a real 754-cent vibrato). Plot: `outputs/plots/04_singing_spectrogram.png`, `outputs/plots/04_singing_f0.png`.
+The vibrato median (~37 cents) is consistent with the scored vibrato extent; the max is a pitch-tracker outlier on an onset/offset frame (not a real 754-cent vibrato). Plot: `outputs/plots/04_singing_spectrogram.png`, `outputs/plots/04_singing_f0.png`.
 
 ## Unified 26-parameter Humaniser (fitted deltas)
 
