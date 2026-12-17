@@ -1,1 +1,130 @@
-# placeholder
+# isiXhosa starter pack -- includes the click inventory.
+code: xh-ZA
+name: isiXhosa
+kind: language
+parent: null
+script: Latin
+fallback_phoneme: a
+stress_system: penultimate
+tonal: true
+
+prosody:
+  base_pitch_hz: 140
+  pitch_range_st: 8.0
+  declination_st: -1.5
+  rate_syllables_per_s: 4.0
+  stress_duration_factor: 1.25
+  stressed_pitch_lift_st: 2.0
+  final_lengthening: 1.2
+  boundary_pause_ms: 260
+  question_rise_st: 3.5
+
+classes:
+  vowel: [a, e, i, o, u]
+  consonant: [p, b, t, d, k, ɡ, f, v, s, z, ʃ, h, ɦ, m, n, ɲ, ŋ, l, r, w, j, tʃ, dʒ, ɬ, ɮ, ǀ, ǁ, ǃ, ǂ, ŋǀ, ŋǁ, ŋǃ, ɡǀ, ɡǁ, ɡǃ]
+  click: [ǀ, ǁ, ǃ, ǂ, ŋǀ, ŋǁ, ŋǃ, ɡǀ, ɡǁ, ɡǃ]
+  plosive: [p, b, t, d, k, ɡ]
+  fricative: [f, v, s, z, ʃ, h, ɦ, ɬ, ɮ]
+  nasal: [m, n, ɲ, ŋ]
+  liquid: [l, r]
+  voiced: [b, d, ɡ, v, z, m, n, ɲ, ŋ, l, r, w, j, dʒ, ɦ, ɮ, ɡǀ, ɡǁ, ɡǃ, ŋǀ, ŋǁ, ŋǃ]
+  voiceless: [p, t, k, f, s, ʃ, h, tʃ, ɬ, ǀ, ǁ, ǃ, ǂ]
+
+phonemes:
+  a: {type: vowel, formants: [730, 1250, 2500, 3300, 4200], bandwidths: [90, 110, 160, 220, 280], duration_ms: 100}
+  e: {type: vowel, formants: [480, 2000, 2650, 3400, 4300], bandwidths: [85, 105, 155, 220, 280], duration_ms: 95}
+  i: {type: vowel, formants: [300, 2300, 3000, 3600, 4500], bandwidths: [70, 90, 140, 210, 270], duration_ms: 90}
+  o: {type: vowel, formants: [420, 850, 2450, 3250, 4150], bandwidths: [85, 105, 155, 220, 280], duration_ms: 95}
+  u: {type: vowel, formants: [320, 800, 2300, 3200, 4100], bandwidths: [70, 90, 140, 210, 270], duration_ms: 90}
+  p:  {type: plosive, formants: [500, 1500, 2500], bandwidths: [120, 160, 220], duration_ms: 70, closure_ms: 40}
+  b:  {type: plosive, formants: [350, 900, 2200], bandwidths: [120, 160, 220], duration_ms: 65, closure_ms: 35, voiced: true}
+  t:  {type: plosive, formants: [400, 1800, 2600], bandwidths: [120, 160, 220], duration_ms: 70, closure_ms: 40}
+  d:  {type: plosive, formants: [300, 1700, 2600], bandwidths: [120, 160, 220], duration_ms: 65, closure_ms: 35, voiced: true}
+  k:  {type: plosive, formants: [400, 1500, 2300], bandwidths: [120, 160, 220], duration_ms: 72, closure_ms: 42}
+  ɡ:  {type: plosive, formants: [300, 1200, 2200], bandwidths: [120, 160, 220], duration_ms: 65, closure_ms: 35, voiced: true}
+  f:  {type: fricative, formants: [1800, 4000, 6000], bandwidths: [300, 500, 800], duration_ms: 90}
+  v:  {type: fricative, formants: [1200, 2500, 3500], bandwidths: [250, 400, 600], duration_ms: 75, voiced: true}
+  s:  {type: fricative, formants: [5000, 6500, 8000], bandwidths: [500, 700, 900], duration_ms: 95}
+  z:  {type: fricative, formants: [4000, 5500, 7000], bandwidths: [450, 650, 850], duration_ms: 80, voiced: true}
+  ʃ: {type: fricative, formants: [2500, 4000, 5500], bandwidths: [350, 500, 700], duration_ms: 100}
+  h: {type: fricative, formants: [800, 1600, 3000], bandwidths: [400, 600, 900], duration_ms: 65, aspiration: true}
+  ɦ: {type: fricative, formants: [600, 1500, 2800], bandwidths: [300, 450, 700], duration_ms: 60, voiced: true}
+  ɬ: {type: fricative, formants: [2500, 3500, 5000], bandwidths: [400, 600, 800], duration_ms: 95}
+  ɮ: {type: fricative, formants: [2000, 3000, 4500], bandwidths: [350, 500, 700], duration_ms: 85, voiced: true}
+  m:  {type: nasal, formants: [280, 1100, 2300, 3000], bandwidths: [90, 120, 200, 250], duration_ms: 80, nasal: true}
+  n:  {type: nasal, formants: [280, 1500, 2600, 3300], bandwidths: [90, 120, 200, 250], duration_ms: 75, nasal: true}
+  ɲ:  {type: nasal, formants: [280, 1800, 2700, 3400], bandwidths: [90, 120, 200, 250], duration_ms: 75, nasal: true}
+  ŋ:  {type: nasal, formants: [280, 1900, 2600, 3200], bandwidths: [90, 120, 200, 250], duration_ms: 80, nasal: true}
+  l:  {type: approximant, formants: [350, 1100, 2800, 3400], bandwidths: [90, 110, 180, 240], duration_ms: 70}
+  r:  {type: trill, formants: [400, 1300, 2200, 3100], bandwidths: [120, 160, 240, 300], duration_ms: 70}
+  w:  {type: approximant, formants: [300, 800, 2300, 3100], bandwidths: [80, 100, 160, 220], duration_ms: 55}
+  j:  {type: approximant, formants: [300, 2200, 3000, 3600], bandwidths: [80, 100, 160, 220], duration_ms: 55}
+  tʃ: {type: affricate, formants: [400, 2200, 3500], bandwidths: [250, 400, 600], duration_ms: 105}
+  dʒ: {type: affricate, formants: [350, 2000, 3200], bandwidths: [250, 400, 600], duration_ms: 100, voiced: true}
+  # clicks: type click, short, with cavity resonance formants
+  ǀ:  {type: click, formants: [700, 1600, 3000], bandwidths: [200, 300, 450], duration_ms: 55, click_kind: dental}
+  ǁ:  {type: click, formants: [500, 1800, 3200], bandwidths: [220, 320, 480], duration_ms: 60, click_kind: lateral}
+  ǃ:  {type: click, formants: [400, 1200, 2200], bandwidths: [180, 260, 400], duration_ms: 58, click_kind: alveolar}
+  ǂ:  {type: click, formants: [600, 2000, 3500], bandwidths: [200, 300, 460], duration_ms: 60, click_kind: palatal}
+  ŋǀ: {type: click, formants: [650, 1550, 2950], bandwidths: [220, 320, 470], duration_ms: 75, click_kind: dental, nasal: true}
+  ŋǁ: {type: click, formants: [470, 1750, 3150], bandwidths: [240, 340, 500], duration_ms: 80, click_kind: lateral, nasal: true}
+  ŋǃ: {type: click, formants: [380, 1150, 2150], bandwidths: [200, 280, 420], duration_ms: 78, click_kind: alveolar, nasal: true}
+  ɡǀ: {type: click, formants: [680, 1580, 2980], bandwidths: [210, 310, 460], duration_ms: 65, click_kind: dental, voiced: true}
+  ɡǁ: {type: click, formants: [490, 1780, 3180], bandwidths: [230, 330, 490], duration_ms: 70, click_kind: lateral, voiced: true}
+  ɡǃ: {type: click, formants: [390, 1180, 2180], bandwidths: [190, 270, 410], duration_ms: 68, click_kind: alveolar, voiced: true}
+
+graphemes:
+  - ["ngc", "ŋ ɡ ǀ"]
+  - ["ngx", "ŋ ɡ ǁ"]
+  - ["ngq", "ŋ ɡ ǃ"]
+  - ["nc", "ŋǀ"]
+  - ["nx", "ŋǁ"]
+  - ["nq", "ŋǃ"]
+  - ["gc", "ɡǀ"]
+  - ["gx", "ɡǁ"]
+  - ["gq", "ɡǃ"]
+  - ["ch", "tʃ"]
+  - ["rh", "r"]
+  - ["hl", "ɬ"]
+  - ["dl", "ɮ"]
+  - ["ny", "ɲ"]
+  - ["ng", "ŋ"]
+  - ["ph", "p"]
+  - ["th", "t"]
+  - ["kh", "k"]
+  - ["bh", "b"]
+  - ["c", "ǀ"]
+  - ["x", "ǁ"]
+  - ["q", "ǃ"]
+  - ["a", "a"]
+  - ["e", "e"]
+  - ["i", "i"]
+  - ["o", "o"]
+  - ["u", "u"]
+  - ["b", "b"]
+  - ["d", "d"]
+  - ["f", "f"]
+  - ["g", "ɡ"]
+  - ["h", "h"]
+  - ["j", "dʒ"]
+  - ["k", "k"]
+  - ["l", "l"]
+  - ["m", "m"]
+  - ["n", "n"]
+  - ["p", "p"]
+  - ["r", "r"]
+  - ["s", "s"]
+  - ["t", "t"]
+  - ["v", "v"]
+  - ["w", "w"]
+  - ["y", "j"]
+  - ["z", "z"]
+
+allophone_rules:
+  - {match: n, next_class: velar, replace: ŋ}
+
+rewrite_rules: []
+vowel_shift: []
+
+metadata:
+  description: isiXhosa starter pack with click phonemes; tone is simplified to H on stress, L elsewhere.

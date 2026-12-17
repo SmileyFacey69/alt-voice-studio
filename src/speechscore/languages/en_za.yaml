@@ -1,1 +1,136 @@
-# placeholder
+# South African English starter pack
+code: en-ZA
+name: English (South Africa)
+kind: language
+parent: null
+script: Latin
+fallback_phoneme: ə
+stress_system: initial
+
+prosody:
+  base_pitch_hz: 125
+  pitch_range_st: 10.0
+  declination_st: -2.0
+  rate_syllables_per_s: 4.8
+  stress_duration_factor: 1.35
+  stressed_pitch_lift_st: 2.8
+  final_lengthening: 1.15
+  boundary_pause_ms: 250
+  question_rise_st: 4.5
+
+classes:
+  vowel: [iː, ɪ, e, æ, ɑː, ɒ, ɔː, ʊ, uː, ʌ, ɜː, ə, eɪ, aɪ, ɔɪ, aʊ, əʊ]
+  consonant: [p, b, t, d, k, ɡ, f, v, θ, ð, s, z, ʃ, ʒ, h, tʃ, dʒ, m, n, ŋ, l, r, j, w]
+  plosive: [p, b, t, d, k, ɡ]
+  fricative: [f, v, θ, ð, s, z, ʃ, ʒ, h]
+  nasal: [m, n, ŋ]
+  liquid: [l, r]
+  voiced: [b, d, ɡ, v, ð, z, ʒ, m, n, ŋ, l, r, j, w, dʒ]
+  voiceless: [p, t, k, f, θ, s, ʃ, h, tʃ]
+  velar: [k, ɡ, ŋ]
+
+phonemes:
+  iː: {type: vowel, formants: [280, 2300, 3000, 3600, 4500], bandwidths: [70, 90, 140, 210, 270], duration_ms: 140}
+  ɪ:  {type: vowel, formants: [400, 1950, 2600, 3350, 4250], bandwidths: [80, 100, 150, 220, 280], duration_ms: 80}
+  e:  {type: vowel, formants: [450, 2000, 2650, 3400, 4300], bandwidths: [80, 100, 150, 220, 280], duration_ms: 90}
+  æ:  {type: vowel, formants: [660, 1700, 2400, 3200, 4100], bandwidths: [95, 115, 165, 225, 285], duration_ms: 95}
+  ɑː: {type: vowel, formants: [720, 1100, 2440, 3250, 4100], bandwidths: [80, 100, 150, 210, 270], duration_ms: 145}
+  ɒ:  {type: vowel, formants: [580, 900, 2450, 3250, 4150], bandwidths: [90, 110, 160, 220, 280], duration_ms: 95}
+  ɔː: {type: vowel, formants: [450, 800, 2400, 3200, 4100], bandwidths: [80, 100, 150, 210, 270], duration_ms: 145}
+  ʊ:  {type: vowel, formants: [380, 950, 2350, 3200, 4100], bandwidths: [80, 100, 150, 220, 280], duration_ms: 85}
+  uː: {type: vowel, formants: [300, 800, 2250, 3150, 4050], bandwidths: [65, 85, 135, 200, 260], duration_ms: 140}
+  ʌ:  {type: vowel, formants: [620, 1200, 2450, 3250, 4150], bandwidths: [90, 110, 160, 220, 280], duration_ms: 90}
+  ɜː: {type: vowel, formants: [500, 1350, 2450, 3250, 4150], bandwidths: [85, 105, 155, 215, 275], duration_ms: 140}
+  ə:  {type: vowel, formants: [500, 1500, 2500, 3300, 4200], bandwidths: [110, 130, 180, 230, 290], duration_ms: 65}
+  eɪ: {type: vowel, formants: [480, 1900, 2600, 3350, 4250], bandwidths: [85, 105, 155, 220, 280], duration_ms: 140}
+  aɪ: {type: vowel, formants: [620, 1400, 2500, 3300, 4200], bandwidths: [85, 105, 155, 220, 280], duration_ms: 150}
+  ɔɪ: {type: vowel, formants: [540, 1200, 2500, 3300, 4200], bandwidths: [85, 105, 155, 220, 280], duration_ms: 150}
+  aʊ: {type: vowel, formants: [620, 1200, 2480, 3280, 4180], bandwidths: [85, 105, 155, 220, 280], duration_ms: 150}
+  əʊ: {type: vowel, formants: [500, 1100, 2450, 3250, 4150], bandwidths: [85, 105, 155, 220, 280], duration_ms: 150}
+  p:  {type: plosive, formants: [500, 1500, 2500], bandwidths: [120, 160, 220], duration_ms: 75, closure_ms: 45}
+  b:  {type: plosive, formants: [350, 900, 2200], bandwidths: [120, 160, 220], duration_ms: 70, closure_ms: 40, voiced: true}
+  t:  {type: plosive, formants: [400, 1800, 2600], bandwidths: [120, 160, 220], duration_ms: 75, closure_ms: 45}
+  d:  {type: plosive, formants: [300, 1700, 2600], bandwidths: [120, 160, 220], duration_ms: 70, closure_ms: 40, voiced: true}
+  k:  {type: plosive, formants: [400, 1500, 2300], bandwidths: [120, 160, 220], duration_ms: 78, closure_ms: 48}
+  ɡ:  {type: plosive, formants: [300, 1200, 2200], bandwidths: [120, 160, 220], duration_ms: 70, closure_ms: 40, voiced: true}
+  f:  {type: fricative, formants: [1800, 4000, 6000], bandwidths: [300, 500, 800], duration_ms: 95}
+  v:  {type: fricative, formants: [1200, 2500, 3500], bandwidths: [250, 400, 600], duration_ms: 80, voiced: true}
+  θ:  {type: fricative, formants: [4000, 5500, 7000], bandwidths: [400, 600, 800], duration_ms: 95}
+  ð:  {type: fricative, formants: [2500, 3500, 4500], bandwidths: [300, 450, 650], duration_ms: 75, voiced: true}
+  s:  {type: fricative, formants: [5000, 6500, 8000], bandwidths: [500, 700, 900], duration_ms: 100}
+  z:  {type: fricative, formants: [4000, 5500, 7000], bandwidths: [450, 650, 850], duration_ms: 85, voiced: true}
+  ʃ:  {type: fricative, formants: [2500, 4000, 5500], bandwidths: [350, 500, 700], duration_ms: 105}
+  ʒ:  {type: fricative, formants: [2200, 3500, 5000], bandwidths: [320, 480, 650], duration_ms: 90, voiced: true}
+  h:  {type: fricative, formants: [800, 1600, 3000], bandwidths: [400, 600, 900], duration_ms: 70, aspiration: true}
+  tʃ: {type: affricate, formants: [400, 2200, 3500], bandwidths: [250, 400, 600], duration_ms: 110}
+  dʒ: {type: affricate, formants: [350, 2000, 3200], bandwidths: [250, 400, 600], duration_ms: 105, voiced: true}
+  m:  {type: nasal, formants: [280, 1100, 2300, 3000], bandwidths: [90, 120, 200, 250], duration_ms: 85, nasal: true}
+  n:  {type: nasal, formants: [280, 1500, 2600, 3300], bandwidths: [90, 120, 200, 250], duration_ms: 80, nasal: true}
+  ŋ:  {type: nasal, formants: [280, 1900, 2600, 3200], bandwidths: [90, 120, 200, 250], duration_ms: 85, nasal: true}
+  l:  {type: approximant, formants: [350, 1100, 2800, 3400], bandwidths: [90, 110, 180, 240], duration_ms: 75}
+  r:  {type: approximant, formants: [400, 1300, 2200, 3100], bandwidths: [120, 160, 240, 300], duration_ms: 70}
+  j:  {type: approximant, formants: [300, 2200, 3000, 3600], bandwidths: [80, 100, 160, 220], duration_ms: 60}
+  w:  {type: approximant, formants: [300, 800, 2300, 3100], bandwidths: [80, 100, 160, 220], duration_ms: 60}
+
+graphemes:
+  - ["ough", "ɔː"]
+  - ["tion", "ʃ ə n"]
+  - ["th", "θ"]
+  - ["sh", "ʃ"]
+  - ["ch", "tʃ"]
+  - ["ph", "f"]
+  - ["ck", "k"]
+  - ["ng", "ŋ"]
+  - ["qu", "k w"]
+  - ["ee", "iː"]
+  - ["ea", "iː"]
+  - ["oo", "uː"]
+  - ["ou", "aʊ"]
+  - ["ow", "aʊ"]
+  - ["oa", "əʊ"]
+  - ["ai", "eɪ"]
+  - ["ay", "eɪ"]
+  - ["oi", "ɔɪ"]
+  - ["oy", "ɔɪ"]
+  - ["ar", "ɑː"]
+  - ["er", "ə"]
+  - ["ir", "ɜː"]
+  - ["or", "ɔː"]
+  - ["ur", "ɜː"]
+  - ["a", "æ"]
+  - ["e", "ɛ"]
+  - ["i", "ɪ"]
+  - ["o", "ɒ"]
+  - ["u", "ʌ"]
+  - ["y", "ɪ"]
+  - ["b", "b"]
+  - ["c", "k"]
+  - ["d", "d"]
+  - ["f", "f"]
+  - ["g", "ɡ"]
+  - ["h", "h"]
+  - ["j", "dʒ"]
+  - ["k", "k"]
+  - ["l", "l"]
+  - ["m", "m"]
+  - ["n", "n"]
+  - ["p", "p"]
+  - ["q", "k"]
+  - ["r", "r"]
+  - ["s", "s"]
+  - ["t", "t"]
+  - ["v", "v"]
+  - ["w", "w"]
+  - ["x", "k s"]
+  - ["z", "z"]
+
+allophone_rules:
+  - {match: θ, prev_class: vowel, next_class: vowel, replace: ð, note: "intervocalic th voicing"}
+  - {match: n, next_class: velar, replace: ŋ}
+  - {match: ə, word_final: true, replace: "", note: "silent final e (approx.)"}
+
+rewrite_rules: []
+vowel_shift: []
+
+metadata:
+  description: Starter South African English pack (vowels approximate a General SA English inventory).
