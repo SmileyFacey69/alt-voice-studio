@@ -19,7 +19,7 @@ prosody:
   question_rise_st: 4.5
 
 classes:
-  vowel: [iː, ɪ, e, æ, ɑː, ɒ, ɔː, ʊ, uː, ʌ, ɜː, ə, eɪ, aɪ, ɔɪ, aʊ, əʊ]
+  vowel: [iː, ɪ, i, e, ɛ, æ, ɑː, ɑ, ɒ, ɔː, ɔ, ʊ, uː, ʌ, ɜː, ɜ, ə, eɪ, aɪ, ɔɪ, aʊ, əʊ, juː]
   consonant: [p, b, t, d, k, ɡ, f, v, θ, ð, s, z, ʃ, ʒ, h, tʃ, dʒ, m, n, ŋ, l, r, j, w]
   plosive: [p, b, t, d, k, ɡ]
   fricative: [f, v, θ, ð, s, z, ʃ, ʒ, h]
@@ -33,6 +33,12 @@ phonemes:
   iː: {type: vowel, formants: [280, 2300, 3000, 3600, 4500], bandwidths: [70, 90, 140, 210, 270], duration_ms: 140}
   ɪ:  {type: vowel, formants: [400, 1950, 2600, 3350, 4250], bandwidths: [80, 100, 150, 220, 280], duration_ms: 80}
   e:  {type: vowel, formants: [450, 2000, 2650, 3400, 4300], bandwidths: [80, 100, 150, 220, 280], duration_ms: 90}
+  ɛ:  {type: vowel, formants: [610, 1900, 2550, 3300, 4200], bandwidths: [85, 105, 155, 225, 285], duration_ms: 85}
+  i:  {type: vowel, formants: [280, 2250, 2900, 3500, 4400], bandwidths: [65, 85, 135, 200, 260], duration_ms: 85}
+  ɑ:  {type: vowel, formants: [730, 1100, 2440, 3250, 4100], bandwidths: [85, 105, 155, 215, 275], duration_ms: 130}
+  ɔ:  {type: vowel, formants: [470, 820, 2400, 3200, 4100], bandwidths: [85, 105, 155, 215, 275], duration_ms: 135}
+  ɜ:  {type: vowel, formants: [500, 1350, 2450, 3250, 4150], bandwidths: [85, 105, 155, 215, 275], duration_ms: 135}
+  juː: {type: vowel, formants: [300, 2100, 2800, 3400, 4300], bandwidths: [70, 90, 140, 205, 265], duration_ms: 145}
   æ:  {type: vowel, formants: [660, 1700, 2400, 3200, 4100], bandwidths: [95, 115, 165, 225, 285], duration_ms: 95}
   ɑː: {type: vowel, formants: [720, 1100, 2440, 3250, 4100], bandwidths: [80, 100, 150, 210, 270], duration_ms: 145}
   ɒ:  {type: vowel, formants: [580, 900, 2450, 3250, 4150], bandwidths: [90, 110, 160, 220, 280], duration_ms: 95}
@@ -82,6 +88,9 @@ graphemes:
   - ["ck", "k"]
   - ["ng", "ŋ"]
   - ["qu", "k w"]
+  - ["eau", "juː"]
+  - ["ear", "ɪ r"]
+  - ["eigh", "eɪ"]
   - ["ee", "iː"]
   - ["ea", "iː"]
   - ["oo", "uː"]
@@ -92,17 +101,20 @@ graphemes:
   - ["ay", "eɪ"]
   - ["oi", "ɔɪ"]
   - ["oy", "ɔɪ"]
-  - ["ar", "ɑː"]
-  - ["er", "ə"]
-  - ["ir", "ɜː"]
-  - ["or", "ɔː"]
-  - ["ur", "ɜː"]
+  # r-coloured vowels: the schwa/r is kept as a separate r for -er/-ar/-or/-ur,
+  # because the silent-final-e rule operates on the vowel, not on the r.
+  - ["ar", "ɑ r"]
+  - ["er", "ə r"]
+  - ["ir", "ɜ r"]
+  - ["or", "ɔ r"]
+  - ["ur", "ɜ r"]
+  - ["yr", "ɜ r"]
   - ["a", "æ"]
   - ["e", "ɛ"]
   - ["i", "ɪ"]
   - ["o", "ɒ"]
   - ["u", "ʌ"]
-  - ["y", "ɪ"]
+  - ["y", "i"]
   - ["b", "b"]
   - ["c", "k"]
   - ["d", "d"]
@@ -127,9 +139,17 @@ graphemes:
 allophone_rules:
   - {match: θ, prev_class: vowel, next_class: vowel, replace: ð, note: "intervocalic th voicing"}
   - {match: n, next_class: velar, replace: ŋ}
-  - {match: ə, word_final: true, replace: "", note: "silent final e (approx.)"}
+  - {match: ɛ, word_final: true, replace: "", note: "silent final e (magic e): the, water, never"}
 
-rewrite_rules: []
+rewrite_rules:
+  # 'ea' is open /ɛ/ before a dental or labial consonant (weather, head, bread,
+  # ready, death) and closed /iː/ elsewhere (clean, meat, peace, teacher).
+  - {match: iː, next: ð, replace: ɛ, note: "ea -> /ɛ/ before voiced th"}
+  - {match: iː, next: θ, replace: ɛ, note: "ea -> /ɛ/ before voiceless th"}
+  - {match: iː, next: d, replace: ɛ, note: "ea -> /ɛ/ before /d/"}
+  - {match: iː, next: b, replace: ɛ, note: "ea -> /ɛ/ before /b/"}
+  - {match: iː, next: h, replace: ɛ, note: "ea -> /ɛ/ before /h/"}
+
 vowel_shift: []
 
 metadata:

@@ -168,7 +168,6 @@ allophone_rules:
   - {match: n, next_class: velar, replace: ŋ, note: "nasal assimilation: nk/ng -> ŋ"}
   - {match: d, word_final: true, replace: t, note: "final devoicing"}
   - {match: b, word_final: true, replace: p, note: "final devoicing"}
-  - {match: ɡ, word_final: true, replace: k, note: "final devoicing"}
   - {match: v, word_final: true, replace: f, note: "final devoicing"}
 
 rewrite_rules: []

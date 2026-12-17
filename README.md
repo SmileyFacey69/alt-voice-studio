@@ -32,14 +32,42 @@ The acquisition script uses `yt-dlp` with the ffmpeg binary bundled by
 | `src/speechscore/voice_analyzer.py` | clean-segment gate, `VoicePreset`, frame analysis |
 | `src/speechscore/dsp_synth.py` | glottal/noise/breath sources, formant banks, mixer, singing |
 | `src/speechscore/humaniser.py` | 26-param Humaniser, presets, reference fitting, bypass |
-| `src/speechscore/metrics.py` | F0 RMSE, MCD, LSD, HNR, plots |
+| `src/speechscore/metrics.py` | F0 RMSE, MCD, LSD, HNR, code-switch boundary metrics, plots |
+| `src/speechscore/streaming.py` | block-based realtime renderer with ducking |
 | `scripts/fetch_samples.py` | autonomous sample acquisition + quality gate |
+| `scripts/lint_packs.py` | language-pack validator (`--strict`, `--json`) |
+| `scripts/generate_golden_g2p.py` | regenerate / verify the golden G2P fixtures |
+| `scripts/perceptual_eval.py` | ABX / MOS stimulus generation and scoring |
+| `scripts/run_tests_fast.py` | split the test suite into balanced parallel shards |
 | `run_experiments.py` | the four 60+ s experiments |
+| `packs/golden/` | golden G2P fixtures (word → expected IPA) per language |
 | `SOURCES.md` | exact source URLs, licenses and measured sample statistics |
 | `SPEC.md` | engine & score specification |
 | `EXPERIMENTS.md` | metrics, spectrogram comparisons, honest perceptual critique |
 | `BUILD_PLAN.md` | roadmap to a universal, real-time, multi-language engine |
 | `CONTRIBUTING_LANGUAGES.md` | how to submit a language or dialect pack |
+| `ORCHESTRATION.md` | measured model fleet + parallel workstream plan |
+| `docs/PERCEPTUAL_EVAL.md` | how to run and score the perceptual panel |
+
+## Tooling
+
+```bash
+# validate every language pack (warnings are errors with --strict)
+.venv/bin/python scripts/lint_packs.py --strict
+
+# check the golden G2P fixtures still match the packs
+.venv/bin/python scripts/generate_golden_g2p.py --check
+
+# run the test suite in balanced parallel shards
+.venv/bin/python scripts/run_tests_fast.py --list
+.venv/bin/python scripts/run_tests_fast.py --shard 0 --num-shards 3
+
+# build an objective report + ABX stimuli for a reference/candidate pair
+.venv/bin/python scripts/perceptual_eval.py report \
+    --reference samples/clean/kaaps.wav \
+    --candidate outputs/02_kaaps_60s_humanised.wav \
+    --out outputs/perceptual
+```
 
 ## Example
 

@@ -29,6 +29,7 @@ classes:
   liquid: [l, r]
   voiced: [b, d, ɡ, v, z, m, n, ɲ, ŋ, l, r, w, j, dʒ, ɦ, ɮ, ɡǀ, ɡǁ, ɡǃ, ŋǀ, ŋǁ, ŋǃ]
   voiceless: [p, t, k, f, s, ʃ, h, tʃ, ɬ, ǀ, ǁ, ǃ, ǂ]
+  velar: [k, ɡ, ŋ, ǀ, ǁ, ǃ, ǂ, ŋǀ, ŋǁ, ŋǃ, ɡǀ, ɡǁ, ɡǃ]
 
 phonemes:
   a: {type: vowel, formants: [730, 1250, 2500, 3300, 4200], bandwidths: [90, 110, 160, 220, 280], duration_ms: 100}

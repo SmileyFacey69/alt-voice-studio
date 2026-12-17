@@ -42,6 +42,7 @@ from .humaniser import (
     PRESETS,
 )
 from . import metrics
+from .streaming import StreamingRenderer, StreamConfig
 
 __version__ = "0.1.0"
 
@@ -52,5 +53,6 @@ __all__ = [
     "AnalysisTrack", "CleanSegment", "VoiceAnalyzer",
     "SpeechSynthesizer", "SynthConfig", "synthesize",
     "BypassHumaniser", "HumaniserFilter", "HumaniserParams", "PRESETS",
+    "StreamingRenderer", "StreamConfig",
     "metrics",
 ]

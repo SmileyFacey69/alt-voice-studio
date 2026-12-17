@@ -220,8 +220,8 @@ class SpeechSynthesizer:
         ctrl = self._build_controls(speaker)
         y = self._excite_and_filter(ctrl, speaker)
         # transient bursts (plosives / clicks) after the formant filter
-        for idx, kind, formants, amp in ctrl.transients:
-            burst = self._make_transient(kind, formants, amp)
+        for idx, kind, burst_freq, amp in ctrl.transients:
+            burst = self._make_transient(kind, burst_freq, amp)
             end = min(idx + len(burst), len(y))
             if end > idx:
                 y[idx:end] += burst[: end - idx]
@@ -496,11 +496,26 @@ class SpeechSynthesizer:
             formants_burst = [float(f) for f in formants[:3]]
             transients.append((burst_idx, "ejective" if mode == ArticulationMode.ejective else "plosive",
                                formants_burst, 0.55 if mode != ArticulationMode.ejective else 0.9))
-        # clicks: transient at ~25% of the segment
+        # clicks: closure then short burst with place-appropriate transient, aspiration after
         if ptype == "click" or mode == ArticulationMode.click:
-            click_idx = s0 + int(seg_len * 0.25)
-            kind = "click_nasal" if spec.get("nasal") else ("click_voiced" if spec.get("voiced") else "click")
-            transients.append((click_idx, kind, [float(f) for f in formants[:3]], 0.85))
+            click_kind = "click_nasal" if spec.get("nasal") else ("click_voiced" if spec.get("voiced") else "click")
+            # Model closure: silence at the start of the click segment
+            closure_ms = float(spec.get("closure_ms", 55))
+            closure_n = int(min(seg_len, closure_ms / 1000.0 * sr))
+            w[:closure_n] *= 0.01  # effectively silence during closure
+            # Place-specific burst frequency (not oral formants, to avoid vowel resonance leaking)
+            click_kw = spec.get("click_kind", "alveolar")
+            if click_kw == "dental":
+                burst_freq = 5500.0
+            elif click_kw == "lateral":
+                burst_freq = 2500.0
+            elif click_kw == "palatal":
+                burst_freq = 2200.0
+            else:  # alveolar
+                burst_freq = 3000.0
+            # Transient at start of click segment; _make_transient will prepend closure silence
+            click_idx = s0
+            transients.append((click_idx, click_kind, burst_freq, 0.85))
 
         # accumulate
         idx = slice(s0, s1)
@@ -669,32 +684,63 @@ class SpeechSynthesizer:
                 y[start:end] += weights[k] * out
         return y * 0.55
 
-    def _make_transient(self, kind: str, formants: list[float], amp: float) -> np.ndarray:
+    def _make_transient(self, kind: str, formants_or_freq: list[float] | float, amp: float) -> np.ndarray:
+        """Generate a transient (click, plosive burst, or ejective).
+
+        ``formants_or_freq`` can be either:
+        - A list of formants [f1, f2, f3] for plosive/ejective bursts (original API)
+        - A single float burst_freq in Hz for click place-specific transients (new API)
+        """
         sr = self.sr
-        if kind.startswith("click"):
-            dur = 0.012 if kind == "click" else 0.02
+
+        # Determine if we got a list or a scalar
+        if isinstance(formants_or_freq, (list, tuple)):
+            formants = list(formants_or_freq)
+            # Plosive / ejective burst path
+            if kind == "ejective":
+                m = int(0.02 * sr)
+                t = np.arange(m) / sr
+                sig = np.random.default_rng(self.config.seed + 6).standard_normal(m) * np.exp(-t / 0.004)
+                for f in formants[:2]:
+                    b, a = _resonator(f, 220.0, sr)
+                    sig = lfilter(b, a, sig)
+            else:  # plosive burst
+                m = int(0.01 * sr)
+                t = np.arange(m) / sr
+                sig = np.random.default_rng(self.config.seed + 7).standard_normal(m) * np.exp(-t / 0.0025)
+                for f in formants[:2]:
+                    b, a = _resonator(f, 260.0, sr)
+                    sig = lfilter(b, a, sig)
+        else:
+            # Click-specific path: formants_or_freq is a float burst_freq in Hz
+            burst_freq = float(formants_or_freq)
+            # Burst duration: very short, 10-30 ms
+            dur = 0.025 if kind == "click" else 0.015
             m = int(dur * sr)
             t = np.arange(m) / sr
-            f = formants[0] if formants else 2000.0
-            ring = np.sin(2 * np.pi * f * t) * np.exp(-t / 0.004)
-            noise = np.random.default_rng(self.config.seed + 5).standard_normal(m) * np.exp(-t / 0.002)
+            # Place-appropriate transient: high-frequency ring + shaped noise
+            ring = np.sin(2 * np.pi * burst_freq * t) * np.exp(-t / 0.003)
+            noise = np.random.default_rng(self.config.seed + 5).standard_normal(m) * np.exp(-t / 0.0015)
             sig = 0.7 * ring + 0.3 * noise
+            # Aspiration/air after the burst, especially for voiced clicks
             if kind == "click_voiced":
+                aspire_n = int(0.025 * sr)
+                aspire = np.random.default_rng(self.config.seed + 5).standard_normal(aspire_n) * np.exp(-np.arange(aspire_n) / 1000.0 / sr)
+                sig = np.concatenate([sig, aspire])
                 sig *= 0.7
-        elif kind == "ejective":
-            m = int(0.02 * sr)
-            t = np.arange(m) / sr
-            sig = np.random.default_rng(self.config.seed + 6).standard_normal(m) * np.exp(-t / 0.004)
-            for f in formants[:2]:
-                b, a = _resonator(f, 220.0, sr)
-                sig = lfilter(b, a, sig)
-        else:  # plosive burst
-            m = int(0.01 * sr)
-            t = np.arange(m) / sr
-            sig = np.random.default_rng(self.config.seed + 7).standard_normal(m) * np.exp(-t / 0.0025)
-            for f in formants[:2]:
-                b, a = _resonator(f, 260.0, sr)
-                sig = lfilter(b, a, sig)
+            elif kind == "click_nasal":
+                # Nasal clicks get a small trailing noise tail
+                aspire_n = int(0.015 * sr)
+                aspire = np.random.default_rng(self.config.seed + 5).standard_normal(aspire_n) * np.exp(-np.arange(aspire_n) / 1000.0 / sr)
+                sig = np.concatenate([sig, aspire])
+            # Prepend closure silence: the closure was already zeroed in _fill_phoneme
+            # via w[:closure_n] *= 0.01, so the burst starts after the silent closure.
+            # To make the transient self-contained, prepend a silence segment of
+            # nominal closure duration (will be overlapped by the window zeroing effect).
+            closure_n = int(0.055 * sr)  # ~55 ms default closure
+            silent = np.zeros(closure_n)
+            sig = np.concatenate([silent, sig])
+
         sig /= (np.max(np.abs(sig)) + EPS)
         return sig * amp
 

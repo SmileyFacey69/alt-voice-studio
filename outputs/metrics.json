@@ -13,11 +13,13 @@
     "vibrato_depth_cents_max": 754.2081618019602
   },
   "run": {
-    "seconds": 640.5,
+    "seconds": 66.0,
     "sample_rate": 48000,
     "outputs": [
+      "01_suiwer_afrikaans_60s.wav",
       "01_suiwer_afrikaans_60s_humanised.wav",
       "01_suiwer_afrikaans_60s_pure_dsp.wav",
+      "02_kaaps_60s.wav",
       "02_kaaps_60s_humanised.wav",
       "02_kaaps_60s_pure_dsp.wav",
       "03_mixed_language_3speakers_60s.wav",
@@ -25,8 +27,10 @@
       "04_singing_vocal_stem.wav"
     ],
     "durations": {
+      "01_suiwer_afrikaans_60s.wav": 76.393,
       "01_suiwer_afrikaans_60s_humanised.wav": 76.393,
       "01_suiwer_afrikaans_60s_pure_dsp.wav": 76.393,
+      "02_kaaps_60s.wav": 69.801,
       "02_kaaps_60s_humanised.wav": 69.801,
       "02_kaaps_60s_pure_dsp.wav": 69.801,
       "03_mixed_language_3speakers_60s.wav": 66.517,
@@ -105,6 +109,6 @@
     ],
     "overlapping_phrase_pairs": 12,
     "phrases": 13,
-    "words": 320
+    "words": 317
   }
 }
