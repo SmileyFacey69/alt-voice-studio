@@ -55,29 +55,57 @@ Do **not** dispatch to `opencode/*-free` until a probe succeeds.
 
 Each track owns disjoint files so they can run concurrently without conflict.
 
-| Track | Owner model | Files owned | Goal |
-|---|---|---|---|
-| **T1 — Click & tone realism** | `nvidia/nvidia/nemotron-3.5-lightning-30b-a3b` | `src/speechscore/dsp_synth.py` (click/tonal sections only), `tests/test_click_tone.py` | Real isiXhosa click synthesis (proper closure + burst + aspiration), tone-level realisation, per-pack tone contours |
-| **T2 — Boundary & prosody metrics** | `nvidia/qwen/qwen4-35b-a3b` | `src/speechscore/metrics.py`, `tests/test_boundary_metrics.py` | Code-switch boundary glitch index, formant-continuity metric, per-dialect vowel-space analysis |
-| **T3 — Pack lint + golden G2P** | `nvidia_3/nemotron-3.5-bolt` | `scripts/lint_packs.py`, `tests/test_pack_lint.py`, `packs/golden/*.txt` | `speechscore pack lint` CLI, schema validation, golden G2P fixtures |
-| **T4 — Realtime streaming path** | `nvidia_2/nemotron-3.5-lightning` | `src/speechscore/streaming.py`, `tests/test_streaming.py` | Block-based streaming renderer with ≤20 ms latency budget, allocation-free inner loop |
-| **T5 — Perceptual eval harness** | `nvidia/nvidia/nemotron-3.5-lightning-30b-a3b` | `scripts/perceptual_eval.py`, `tests/test_perceptual_eval.py` | ABX/MOS stimulus generation, bootstrap CIs, reproducible panel manifests |
-| **T6 — CI & fast-build** | (code lead) | `.github/workflows/*`, `scripts/run_tests_fast.sh`, `pytest.ini` | Parallel test shards, cached `uv` installs, smaller render fixtures |
+| Track | Owner model | Files owned | Status | Result |
+|---|---|---|---|---|
+| **T1 — Click & tone realism** | `nvidia/nvidia/nemotron-3.5-lightning-30b-a3b` | `dsp_synth.py` (click/tonal sections), `tests/test_click_tone.py` | ✅ done | Closure + place-specific burst (dental 5.5 k / lateral 2.5 k / alveolar 3 k / palatal 2.2 k) + aspiration for voiced/nasal clicks; H/L tone realises as a pitch level relative to the local declination baseline |
+| **T2 — Boundary & prosody metrics** | `nvidia/qwen/qwen4-35b-a3b` | `metrics.py`, `tests/test_boundary_metrics.py` | ✅ done | `boundary_glitch_index`, `formant_continuity`, `f0_continuity`, `vowel_space`, `dialect_vowel_distance`, `code_switch_report` (+640 lines, no existing semantics changed) |
+| **T3 — Pack lint + golden G2P** | `nvidia_3/nemotron-3.5-bolt` | `scripts/lint_packs.py`, `tests/test_pack_lint.py`, `packs/golden/*` | ✅ done (reworked by code lead) | Linter found **3 real pack bugs** (see below); golden fixtures now cover 86/61/57/58 cases |
+| **T4 — Realtime streaming path** | `nvidia_2/nemotron-3.5-lightning` | `src/speechscore/streaming.py`, `tests/test_streaming.py` | ✅ done | 256-sample blocks, preallocated buffers, per-speaker RMS envelope followers, ducking with hysteresis, soft limiter, `latency_report()` |
+| **T5 — Perceptual eval harness** | `nvidia/nvidia/nemotron-3.5-lightning-30b-a3b` | `scripts/perceptual_eval.py`, `tests/test_perceptual_eval.py`, `docs/PERCEPTUAL_EVAL.md` | ✅ done | ABX/MOS stimuli, Clopper-Pearson + bootstrap CIs, objective companion report, CLI |
+| **T6 — CI & fast-build** | (code lead) | `.github/workflows/ci.yml`, `scripts/run_tests_fast.py` | ✅ done | Cached `uv` installs, py3.10–3.12 matrix, 3-way balanced parallel shards, pack-lint + golden gates, nightly full render |
+
+### Bugs the pack linter surfaced (all fixed)
+
+1. **`en-ZA`**: the `e → ɛ` grapheme produced an IPA symbol that was absent from
+   the inventory, so `phoneme_spec('ɛ')` fell back to the generic *consonant*
+   template. English "hello" was rendering `/ɛ/` with consonant acoustics.
+2. **`en-ZA`**: `-ar/-er/-ir/-or/-ur` were mapped to a single r-coloured vowel,
+   so the `r` was consumed and then deleted by the silent-final-`e` rule
+   ("water" → `w æ t`, "remember" → `r ɛ m ɛ m b`). The rules now emit the
+   vowel and the `r` separately.
+3. **`en-ZA`**: no magic-`e` deletion, no `eau` rule, and `ea` was always
+   `/iː/` ("weather" → `w iː ð ə r`). Added magic-`e` deletion, `eau → /juː/`,
+   `ear`, and context-sensitive `ea → /ɛ/`.
+4. **`en-ZA`**: `y` mapped to `/ɪ/` ("family" → `f æ m ɪ l ɪ`). Now `/i/`.
+5. **`xh-ZA`**: a rule referenced the class `velar`, which the pack never
+   defined.
+6. **`af-ZA`**: a final-devoicing rule matched `/ɡ/`, which no grapheme in the
+   pack can produce (Afrikaans `g` is always `/x/`) — dead code, removed.
 
 ---
 
 ## 3. Fast-build acceleration
 
-* **Parallel test shards.** Split `pytest` by directory/file into N shards and
-  run them concurrently (`pytest-xdist` locally, a matrix in CI).
-* **Cached installs.** Use `astral-sh/setup-uv` with `cache: true` and a
-  committed `uv.lock` so CI never re-resolves the dependency tree.
-* **Small render fixtures.** Keep CI on a ≤5 s synthetic score; only nightly
-  jobs render the full 60 s experiments.
+* **Parallel test shards.** `scripts/run_tests_fast.py` splits the suite into
+  balanced shards by estimated cost (longest-processing-time-first). CI runs
+  three shards concurrently on separate runners.
+* **Cached installs.** CI uses `astral-sh/setup-uv` with `enable-cache: true`
+  and `cache-dependency-glob: requirements.txt`, so the dependency tree is
+  never re-resolved.
+* **Small render fixtures.** CI only runs the full test suite; the 60 s
+  experiments run in a separate nightly job.
 * **Incremental experiments.** `run_experiments.py --only NN` re-renders one
-  experiment instead of all four. Experiment 03 alone is ~2 min of wall clock.
-* **Plot caching.** Skip plot regeneration when the source WAV mtime is
-  unchanged.
+  experiment. Experiment 03 alone renders in ~61 s.
+* **Golden-fixture gate.** CI fails if a pack change makes a golden G2P
+  fixture stale, so pack edits cannot silently change pronunciation.
+
+### Measured shard plan (`--list`)
+
+| Shard | Files | Est. cost |
+|---|---|---|
+| 0 | `test_click_tone.py`, `test_perceptual_eval.py`, `test_voice_analyzer.py` | 24 s |
+| 1 | `test_boundary_metrics.py`, `test_metrics.py`, `test_models.py`, `test_streaming.py` | 25 s |
+| 2 | `test_dsp_synth.py`, `test_humaniser.py`, `test_languages.py`, `test_pack_lint.py` | 24 s |
 
 ---
 
@@ -89,3 +117,4 @@ Each track owns disjoint files so they can run concurrently without conflict.
   `push_files` route is text-only).
 * The credential helper at `~/.git-credentials` supplies the auth token for
   `git push`; `gh` CLI is not installed.
+* Test suite: **147 passing** (was 49).

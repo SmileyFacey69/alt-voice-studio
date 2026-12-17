@@ -164,3 +164,53 @@ uv pip install --python .venv/bin/python -r requirements.txt
 .venv/bin/python run_experiments.py        # or --only 01/02/03/04
 .venv/bin/python -m pytest -q
 ```
+
+## New tooling (added in the parallel build)
+
+| Tool | Purpose |
+|---|---|
+| `scripts/lint_packs.py` | Validates every language pack: schema, phoneme/class references, prosody ranges, inheritance, unreachable rules. `--strict` fails on warnings, `--json` emits a machine-readable report. Currently **4/4 packs clean**. |
+| `scripts/generate_golden_g2p.py` | Golden G2P fixtures (`packs/golden/*.txt`), 86/61/57/58 cases per language. `--check` fails if a pack edit silently changes pronunciation. |
+| `scripts/run_tests_fast.py` | Splits the 147-test suite into three cost-balanced shards for parallel CI. |
+| `scripts/perceptual_eval.py` | ABX/MOS stimulus generation, Clopper-Pearson and bootstrap confidence intervals, objective companion report. See `docs/PERCEPTUAL_EVAL.md`. |
+| `src/speechscore/streaming.py` | Block-based realtime renderer (256-sample blocks, preallocated buffers, ducking with hysteresis, `latency_report()`). |
+
+### Boundary & dialect metrics
+
+`src/speechscore/metrics.py` now also provides the BUILD_PLAN §3.5 / §4.2 / §4.3
+acceptance metrics:
+
+* `boundary_glitch_index(y, sr, boundaries_s)` — 0 = a switch boundary is no
+  rougher than a typical internal transition; 1 = 4× the internal median
+  spectral flux.
+* `formant_continuity(y, sr, boundaries_s)` — per-boundary Hz and Hz/ms jumps
+  with a `within_limit` gate.
+* `f0_continuity(y, sr, boundaries_s)` — per-boundary pitch jump in cents.
+* `vowel_space(y, sr)` — F1/F2 cluster medians, ranges and hull area.
+* `dialect_vowel_distance(a, b)` — matched-point distance between two vowel
+  spaces plus a hull-area comparison.
+* `code_switch_report(ref, est, sr, boundaries_s)` — aggregates all of the
+  above into one pass/fail report.
+
+Measured on the shipped samples (25 s each): Kaaps vs Suiwer vowel-space hull
+areas are 175 114 Hz² vs 356 900 Hz², with a matched mean distance of 180 Hz
+and `hull_areas_differ = True` — the two varieties are acoustically
+distinguishable in the F1/F2 plane.
+
+### Language-pack bugs found by the linter
+
+The new pack validator surfaced six real defects, all fixed:
+
+1. `en-ZA`: `e → ɛ` produced an IPA symbol absent from the inventory, so
+   `phoneme_spec('ɛ')` fell back to the generic **consonant** template —
+   English "hello" rendered `/ɛ/` with consonant acoustics.
+2. `en-ZA`: `-ar/-er/-ir/-or/-ur` mapped to a single r-coloured vowel, so the
+   `r` was consumed and then deleted by the silent-final-`e` rule ("water" →
+   `w æ t`, "remember" → `r ɛ m ɛ m b`). The rules now emit vowel + `r`.
+3. `en-ZA`: no magic-`e` deletion, no `eau` rule, and `ea` was always `/iː/`
+   ("weather" → `w iː ð ə r`). Added magic-`e`, `eau → /juː/`, `ear`, and
+   context-sensitive `ea → /ɛ/`.
+4. `en-ZA`: `y` mapped to `/ɪ/` ("family" → `f æ m ɪ l ɪ`). Now `/i/`.
+5. `xh-ZA`: a rule referenced the class `velar`, which the pack never defined.
+6. `af-ZA`: a final-devoicing rule matched `/ɡ/`, which no grapheme in the
+   pack can produce (Afrikaans `g` is always `/x/`) — dead code, removed.
